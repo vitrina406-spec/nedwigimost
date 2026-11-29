@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REM — управління комерційною нерухомістю та брокеридж</title>
+<meta name="description" content="REM База — управління комерційною нерухомістю та брокеридж у Києві. Своєчасні виплати, прозорі фінанси, надійні орендарі. З 2022 року.">
+<meta name="theme-color" content="#FFF6F7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"TildaSans";src:url("fonts/TildaSans-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  /* REM palette: chocolate + blush + rose */
+  --ch:#342121; --ch-2:#4A2F2E; --ch-3:#6B4A47;
+  --bl:#FFF6F7; --bl-2:#F8EAEA; --rose:#E9B9AE; --rose-2:#F4CFC6; --rose-t:#A0645C; --sand:#EDE1D8;
+  --ink:#2A1A1A; --tx:#5B4A49; --mu:#8D7C7A;
+  --gl:rgba(255,255,255,.55); --gl-b:rgba(255,255,255,.75);
+  --gd:rgba(52,33,33,.38); --gd-b:rgba(255,255,255,.22);
+  --ln:rgba(52,33,33,.12);
+  --fd:"Oswald","Arial Narrow",sans-serif; --f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1); --r:34px;
+  --sh:0 30px 60px -34px rgba(52,33,33,.35);
+  --g:40px;            /* page gutter */
+  --ins:12px;          /* inset of rounded blocks (hero frame, chocolate cards) */
+  --edge:max(var(--g),calc((100vw - 1320px)/2 + var(--g)));  /* content left/right edge */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bl)}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.65;color:var(--tx);background:var(--bl);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:500;color:var(--ch);line-height:1;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+p{margin:0}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--g)}
+.skip{position:absolute;left:16px;top:-60px;z-index:300;background:var(--ch);color:#fff;padding:10px 16px}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--rose-t);outline-offset:3px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* soft background blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;opacity:.75}
+.sec>.wrap{position:relative;z-index:1}
+
+/* glass */
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border:1px solid var(--gl-b);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--sh)}
+.glass-d{background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid var(--gd-b);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+
+.tag{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:0 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-t)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--rose-t)}
+.H{font-size:clamp(44px,5.4vw,90px);line-height:1.06}
+.H span{color:var(--rose-t)}
+.H.grad{background:linear-gradient(180deg,var(--ch) 30%,rgba(52,33,33,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18px;line-height:1.7;max-width:520px}
+
+/* buttons: soft 3D pill */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:0 34px;border:0;border-radius:22px;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .35s var(--ease),box-shadow .35s,filter .35s}
+.btn .i{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn:hover .i{transform:translateX(4px)}
+.btn:active{transform:translateY(0)}
+.b-r{background:linear-gradient(180deg,#F6CFC5,#E8AE9F);color:var(--ch);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(160,90,80,.35),0 16px 30px -14px rgba(200,110,95,.8)}
+.b-r:hover{filter:brightness(1.04);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(160,90,80,.35),0 22px 36px -14px rgba(200,110,95,.9)}
+.b-c{background:linear-gradient(180deg,#5A3B39,var(--ch));color:var(--bl);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.25),0 16px 30px -16px rgba(52,33,33,.8)}
+.b-g{color:var(--ch)}
+.b-gd{color:#fff}
+.b-block{width:100%}
+
+/* ===== header (floating glass pill) ===== */
+.hdr{position:fixed;top:24px;left:50%;z-index:100;transform:translateX(-50%);width:calc(100vw - 2 * var(--edge));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:10px 10px 10px 24px;border-radius:24px;transition:background .4s,transform .45s var(--ease),top .4s}
+.hdr.glass-d{color:#fff}
+.hdr.light{background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.55));border-color:var(--gl-b);color:var(--ch)}
+.hdr.hide{transform:translate(-50%,-140%)}
+.logo{justify-self:start;font-family:"TildaSans",Arial,sans-serif;font-size:34px;font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none;line-height:1}
+.nav{display:flex;gap:6px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:.82;transition:background .3s,opacity .3s}
+.nav a:hover,.nav a.on{opacity:1;background:rgba(255,255,255,.18)}
+.hdr.light .nav a:hover,.hdr.light .nav a.on{background:rgba(52,33,33,.06)}
+.hdr-r{justify-self:end;display:flex;align-items:center;gap:10px}
+.hdr .btn{min-height:48px;padding:0 22px;border-radius:16px;font-size:11.5px}
+.burger{display:none;width:48px;height:48px;border-radius:16px;border:0;background:rgba(255,255,255,.2);color:inherit;cursor:pointer;align-items:center;justify-content:center}
+.mnav{position:fixed;inset:0;z-index:99;padding:120px 24px 30px;display:flex;flex-direction:column;background:linear-gradient(160deg,#FFF6F7,#F6E4E2);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav a.l{font-family:var(--fd);font-size:36px;text-transform:uppercase;color:var(--ch);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--ln)}
+.mnav .btn{margin-top:26px}
+
+/* ===== HERO: framed video with glass ===== */
+.hero{padding:var(--ins)}
+.frame{position:relative;min-height:calc(100svh - 2 * var(--ins));border-radius:40px;overflow:hidden;isolation:isolate;box-shadow:0 0 0 6px rgba(255,255,255,.9),0 40px 90px -40px rgba(52,33,33,.6)}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.08);animation:zm 16s var(--ease) forwards}
+@keyframes zm{to{transform:scale(1)}}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25) 35%,rgba(0,0,0,.5) 75%,rgba(0,0,0,.8)),radial-gradient(90% 70% at 20% 60%,rgba(0,0,0,.45),transparent 70%)}
+.frame .rays{position:absolute;right:-10%;top:-20%;width:70%;height:90%;z-index:-1;background:conic-gradient(from 200deg at 80% 10%,transparent 0deg,rgba(255,220,200,.16) 8deg,transparent 18deg,rgba(255,220,200,.1) 26deg,transparent 40deg);mix-blend-mode:screen;animation:ray 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ray{to{transform:rotate(6deg) translateX(-20px)}}
+.h-in{position:relative;min-height:calc(100svh - 2 * var(--ins));display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:40px;padding:120px calc(var(--edge) - var(--ins)) 48px}
+.h-l .tag{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.h-l .tag i{background:var(--rose)}
+.hero h1{font-size:clamp(40px,min(5.4vw,8.6vh),96px);line-height:1.02;margin:20px 0 22px;background:linear-gradient(180deg,#fff 40%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(0,0,0,.25))}
+.hero h1 .ln{display:block;overflow:hidden;padding:.04em 0 .06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.ready .hero h1 .ln>span{transform:none}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.1s}.hero h1 .ln:nth-child(3)>span{transition-delay:.2s}
+.h-sub{display:inline-block;max-width:520px;padding:20px 26px;border-radius:22px;color:#fff;font-size:17.5px;line-height:1.55}
+.h-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.h-acts .b-gd{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.h-r{display:grid;gap:12px;justify-items:end}
+.chip{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:22px;color:#fff;max-width:340px}
+.chip img{width:58px;height:58px;border-radius:16px;object-fit:cover;flex:none}
+.chip b{display:block;font-family:var(--fd);font-weight:500;font-size:24px;letter-spacing:.02em;line-height:1.05}
+.chip span{font-size:13px;opacity:.85;line-height:1.35;display:block}
+.chip .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.18);flex:none}
+.chip .ic .i{width:24px;height:24px}
+.float{animation:fl 6s ease-in-out infinite}
+.float.f2{animation-delay:-2s}.float.f3{animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.fade{opacity:0;transform:translateY(20px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.ready .fade{opacity:1;transform:none}
+.ready .fade.d2{transition-delay:.4s}.ready .fade.d3{transition-delay:.6s}.ready .fade.d4{transition-delay:.8s}
+
+/* ===== sections ===== */
+.sec{position:relative;padding:70px 0}
+#principles{padding-top:110px}
+.hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px;align-items:end;margin-bottom:70px}
+.hd .H{margin-top:22px}
+.hd>div:only-child{grid-column:1/-1;max-width:980px}
+
+/* principles: glass tiles */
+.pr-g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pr{border-radius:var(--r);padding:30px 28px 34px;min-height:300px;display:flex;flex-direction:column;transition:transform .5s var(--ease)}
+.pr:hover{transform:translateY(-8px)}
+.pr .top{display:flex;justify-content:space-between;align-items:flex-start}
+.pr .ic{width:68px;height:68px;border-radius:22px;background:linear-gradient(180deg,#fff,var(--bl-2));display:grid;place-items:center;box-shadow:inset 0 1px 0 #fff,0 10px 20px -12px rgba(52,33,33,.4)}
+.pr .ic img{width:38px;height:38px;opacity:.8}
+.pr .no{font-family:var(--fd);font-size:40px;color:rgba(52,33,33,.1);line-height:1}
+.pr h3{font-size:clamp(24px,2vw,30px);line-height:1.05;margin-top:auto;padding-top:40px}
+
+/* about: chocolate card */
+.cw{padding:0 var(--ins);margin:70px 0}
+.cw:last-of-type{margin-bottom:var(--ins)}
+.choc .wrap{max-width:none;padding:100px calc(var(--edge) - var(--ins))}
+.choc{position:relative;background:var(--ch);border-radius:44px;overflow:hidden;isolation:isolate;color:#E9D6D3}
+.choc::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(233,185,174,.35),transparent 65%);z-index:-1}
+.choc h2,.choc h3{color:var(--bl)}
+.choc .H span{color:var(--rose)}
+.choc .tag{color:var(--rose)}.choc .tag i{background:var(--rose)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.ab-ph{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5}
+.ab-ph img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.ab-ph .chip{position:absolute;left:18px;bottom:18px;right:auto}
+.ab .H{margin:22px 0 30px}
+.ab p{font-size:18px;line-height:1.75}
+.ab p+p{margin-top:16px;color:var(--bl)}
+.ab-st{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+.ab-st div{border-radius:22px;padding:22px}
+.ab-st b{display:block;font-family:var(--fd);font-weight:500;font-size:48px;color:var(--bl);line-height:1}
+.ab-st span{font-size:13.5px}
+
+/* services: pill tabs + glass panel */
+.sv-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:22px;margin-bottom:22px}
+.sv-tabs button{min-height:52px;padding:0 22px;border:0;border-radius:16px;background:transparent;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ch);cursor:pointer;transition:background .35s,color .35s,box-shadow .35s}
+.sv-tabs button[aria-selected=true]{background:var(--ch);color:var(--bl);box-shadow:0 10px 20px -12px rgba(52,33,33,.8)}
+.sv-p{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:var(--r);overflow:hidden}
+.sv-p.on{display:grid;animation:in .6s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sv-ph{position:relative;min-height:480px}
+.sv-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv-ph .no{position:absolute;left:24px;top:20px;font-family:var(--fd);font-size:90px;line-height:1;color:rgba(255,255,255,.85);text-shadow:0 6px 20px rgba(0,0,0,.25)}
+.sv-tx{padding:50px 48px;display:flex;flex-direction:column}
+.sv-tx h3{font-size:clamp(34px,3.4vw,52px)}
+.sv-tx p{margin-top:16px;font-size:17px}
+.sv-tx .w{margin-top:26px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-t)}
+.sv-tx ul{list-style:none;margin:12px 0 30px;padding:0;display:grid;gap:8px}
+.sv-tx li{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.6);color:var(--ink);font-size:15.5px}
+.sv-tx li::first-letter{text-transform:uppercase}
+.sv-tx li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--rose-t)}
+.sv-tx .btn{margin-top:auto;align-self:flex-start}
+
+/* audience */
+.au-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.au{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;isolation:isolate}
+.au img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.au:hover img{transform:scale(1.06)}
+.au::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45))}
+.au .cp{position:absolute;left:14px;right:14px;bottom:14px;border-radius:24px;padding:22px 22px 24px;color:#fff}
+.au .cp b{font-family:var(--fd);font-weight:500;font-size:clamp(28px,2.4vw,38px);text-transform:uppercase;line-height:1;display:block}
+.au .cp span{display:block;margin-top:8px;font-size:15px;line-height:1.45;opacity:.92}
+.au .n{position:absolute;top:16px;left:16px;min-width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:#fff;font-family:var(--fd);font-size:22px}
+.au-q{margin-top:40px;border-radius:var(--r);padding:34px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.au-q p{font-family:var(--fd);font-size:clamp(26px,2.6vw,40px);text-transform:uppercase;color:var(--ch);line-height:1.1;max-width:800px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.st{position:relative;border-radius:var(--r);padding:30px 28px 32px;min-height:290px;display:flex;flex-direction:column}
+.st .no{font-family:var(--fd);font-size:80px;line-height:.85;background:linear-gradient(180deg,var(--rose),rgba(233,185,174,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st h3{font-size:28px;margin-top:34px;color:var(--bl);min-height:2.1em;display:flex;align-items:flex-end}
+.st p{margin-top:10px;font-size:15.5px}
+.st:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 6px rgba(233,185,174,.2);z-index:2}
+.choc .cta{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 34px;border-radius:28px}
+.choc .cta p{font-family:var(--fd);font-size:clamp(24px,2.4vw,34px);text-transform:uppercase;color:var(--bl);line-height:1.1}
+.pd{}
+
+/* problem / solution: switch cards */
+.ps-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{position:relative;display:flex;flex-direction:column;justify-content:flex-start;border-radius:var(--r);padding:28px 28px 26px;min-height:230px;cursor:pointer;text-align:left;border:1px solid var(--gl-b);overflow:hidden;isolation:isolate}
+.pc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(150deg,#5A3B39,var(--ch));opacity:0;transition:opacity .6s var(--ease)}
+.pc:hover::before,.pc.on::before{opacity:1}
+.pc small{width:100%;display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);transition:color .4s}
+.pc .a,.pc .b{display:block;font-family:var(--fd);font-weight:500;font-size:clamp(26px,2.2vw,34px);text-transform:uppercase;line-height:1.05;margin-top:24px;transition:opacity .5s,transform .6s var(--ease)}
+.pc .a{color:var(--ch)}
+.pc .b{position:absolute;left:28px;right:28px;top:72px;color:var(--bl);opacity:0;transform:translateY(16px)}
+.pc:hover .a,.pc.on .a{opacity:0;transform:translateY(-16px)}
+.pc:hover .b,.pc.on .b{opacity:1;transform:none}
+.pc:hover small,.pc.on small{color:var(--rose)}
+.pc .h{position:absolute;left:28px;bottom:22px;font-size:13px;color:var(--mu);display:flex;gap:8px;align-items:center;transition:color .4s}
+.pc:hover .h,.pc.on .h{color:var(--rose)}
+.pc.cta-c{background:linear-gradient(160deg,#F6CFC5,#E8AE9F);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between;cursor:default}
+.pc.cta-c::before{display:none}
+.pc.cta-c b{font-family:var(--fd);font-weight:500;font-size:clamp(26px,2.2vw,34px);text-transform:uppercase;line-height:1.05;color:#fff}
+
+/* objects */
+.ob-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
+.ob-nav{display:flex;gap:10px}
+.ob-nav button{width:58px;height:58px;border-radius:20px;border:0;cursor:pointer;color:var(--ch);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.ob-nav button:hover{transform:translateY(-3px)}
+.ob-t{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scroll-padding-left:var(--edge);padding:10px var(--edge) 40px;scrollbar-width:none}
+.ob-t::-webkit-scrollbar{display:none}
+.ob{position:relative;flex:none;width:min(40vw,520px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;cursor:pointer;border:0;padding:0;isolation:isolate;box-shadow:var(--sh)}
+.ob:nth-child(even){aspect-ratio:4/4.4;align-self:flex-end}
+.ob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.ob:hover img{transform:scale(1.06)}
+.ob::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5))}
+.ob .cp{position:absolute;left:14px;right:14px;bottom:14px;border-radius:22px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;text-align:left}
+.ob .cp small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.ob .cp b{display:block;font-family:var(--fd);font-weight:500;font-size:26px;text-transform:uppercase;line-height:1.05}
+.ob .cp i{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.9);color:var(--ch);display:grid;place-items:center;flex:none}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.c-in{border-radius:var(--r);padding:44px 42px}
+.c-out{border-radius:var(--r);padding:44px 42px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#5A3B39,var(--ch));color:#E9D6D3}
+.rg{margin-bottom:30px}.rg:last-child{margin-bottom:0}
+.rg label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.rg output{font-family:var(--fd);font-size:34px;letter-spacing:0;color:var(--ch)}
+.rg input{width:100%;margin-top:14px;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--rose) var(--v,50%),rgba(52,33,33,.1) var(--v,50%));outline:none;cursor:pointer}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 12px rgba(52,33,33,.35),inset 0 0 0 7px var(--rose)}
+.rg input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid var(--rose)}
+.c-out .l{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.c-out .big{font-family:var(--fd);font-weight:500;font-size:clamp(56px,6vw,100px);line-height:.9;color:var(--bl);margin-top:14px;white-space:nowrap}
+.c-out .big small{font-size:.35em;color:#E9D6D3}
+.c-out .per{margin-top:18px}
+.c-out .per b{color:var(--bl)}
+.c-out .note{margin-top:14px;font-size:12.5px;opacity:.75}
+
+/* tenants */
+.tn-w{border-radius:var(--r);padding:56px 0}
+.tn-h{text-align:center;max-width:820px;margin:0 auto 40px;padding:0 24px}
+.tn-h .H{margin-top:18px}
+.tn-h p{margin-top:16px;font-size:18px}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-t{display:flex;gap:16px;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lg{flex:none;width:210px;height:110px;border-radius:26px;background:#fff;display:grid;place-items:center;padding:22px;box-shadow:0 14px 30px -20px rgba(52,33,33,.4)}
+.lg img{max-height:62px;max-width:100%;object-fit:contain}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
+.ct .H{margin:22px 0 22px}
+.ct .lede{color:#E9D6D3}
+.cl{display:grid;gap:10px;margin-top:36px}
+.cl a,.cl div{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:22px;text-decoration:none;color:var(--bl);transition:transform .35s var(--ease)}
+.cl a:hover{transform:translateX(6px)}
+.cl .ic{width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.cl small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.cl b{font-weight:600;font-size:17px}
+.fm{border-radius:30px;padding:40px 38px;background:var(--bl);color:var(--tx)}
+.fm h3,.choc .fm h3{font-size:42px;color:var(--ch)}
+.fm .s{margin:10px 0 24px;color:var(--mu)}
+.op{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op label{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:14px;background:var(--bl-2);font-size:14px;font-weight:600;color:var(--ch);cursor:pointer;transition:all .3s}
+.op label:hover{background:var(--sand)}
+.op input:checked+label{background:var(--ch);color:var(--bl)}
+.op input:focus-visible+label{outline:2px solid var(--rose-t);outline-offset:2px}
+.fi{margin-bottom:14px}
+.fi label{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.fi input,.fi textarea{width:100%;min-height:58px;padding:0 20px;border-radius:18px;border:1px solid var(--ln);background:#fff;font-size:17px;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.fi textarea{min-height:96px;padding:16px 20px;resize:vertical}
+.fi input::placeholder,.fi textarea::placeholder{color:#BCA9A7}
+.fi input:focus,.fi textarea:focus{outline:none;border-color:var(--rose-t);box-shadow:0 0 0 4px rgba(233,185,174,.35)}
+.fi.bad input{border-color:#B3412E}
+.fi .er{display:none;margin-top:6px;font-size:13px;color:#B3412E}
+.fi.bad .er{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lgl{margin-top:12px;font-size:12px;color:var(--mu);text-align:center}
+.al{display:none;margin-bottom:12px;color:#B3412E;font-size:14.5px}
+.al.on{display:block}
+.hp{position:absolute;left:-9999px}
+.btn[aria-busy=true]{opacity:.7;pointer-events:none}
+.ok{display:none;text-align:center;padding:30px 0}
+.sent form{display:none}.sent .ok{display:block}
+.ok .ck{width:84px;height:84px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#F6CFC5,#E8AE9F);box-shadow:0 16px 30px -14px rgba(200,110,95,.8);animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.ok .ck .i{width:36px;height:36px;stroke-width:2.2}
+.ok h3{font-size:40px}
+.ok .btn{margin-top:20px}
+
+.ftr{padding:60px 0 40px}
+.ftr .g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;font-size:14.5px}
+.ftr .logo{font-size:56px;color:var(--ch);display:inline-block}
+.ftr b{display:block;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ch);margin-bottom:12px}
+.ftr a{display:block;text-decoration:none;color:var(--tx);padding:3px 0}
+.ftr a:hover{color:var(--ch)}
+.ftr .bot{margin-top:40px;padding-top:22px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mu)}
+
+/* lightbox & popup */
+.lb{position:fixed;inset:0;z-index:400;background:rgba(30,18,18,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lb.open{opacity:1;visibility:visible}
+.lb-t{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;color:#fff}
+.lb-t b{font-family:var(--fd);font-weight:500;font-size:28px;text-transform:uppercase}
+.lb-x{width:52px;height:52px;border-radius:18px;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lb-s{flex:1;display:flex;align-items:center;justify-content:center;padding:0 30px 40px;min-height:0}
+.lb-s img{max-width:100%;max-height:100%;object-fit:contain;border-radius:24px;animation:in .5s var(--ease)}
+.pop{position:fixed;inset:0;z-index:420;display:grid;place-items:center;padding:24px}
+.pop[hidden]{display:none}
+.pop-bg{position:absolute;inset:0;background:rgba(52,33,33,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .4s}
+.pop .fm{position:relative;width:min(560px,100%);max-height:calc(100vh - 48px);overflow:auto;box-shadow:0 40px 100px -30px rgba(52,33,33,.6);opacity:0;transform:translateY(30px) scale(.98);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.pop.open .pop-bg{opacity:1}.pop.open .fm{opacity:1;transform:none}
+.pop-x{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:16px;border:0;background:var(--bl-2);color:var(--ch);cursor:pointer;display:grid;place-items:center}
+
+.mcta{display:none}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1180px){.nav a{padding:0 10px;font-size:11.5px;letter-spacing:.06em}}
+@media (max-width:980px){
+  :root{--g:24px}
+  .nav,.hdr .btn{display:none}.burger{display:inline-flex}
+  .hdr{grid-template-columns:1fr auto;top:16px}
+  .sec{padding:50px 0}#principles{padding-top:80px}
+  .cw{margin:50px 0}.choc .wrap{padding-top:70px;padding-bottom:70px}
+  .h-in{grid-template-columns:1fr;padding:110px calc(var(--edge) - var(--ins)) 34px;gap:24px}
+  .h-r{justify-items:start;grid-template-columns:1fr 1fr}
+  .hd,.calc{grid-template-columns:1fr;gap:20px}
+  .hd{margin-bottom:44px}
+  .pr-g{grid-template-columns:1fr 1fr}
+  .ab,.ct{grid-template-columns:1fr;gap:40px}
+  .sv-p.on{grid-template-columns:1fr}
+  .sv-ph{min-height:300px}
+  .au-g{grid-template-columns:1fr 1fr}
+  .au:last-child{grid-column:span 2;aspect-ratio:16/10}
+  .steps{grid-template-columns:1fr 1fr}
+  .st:nth-child(2)::after{display:none}
+  .ps-g{grid-template-columns:1fr 1fr}
+  .ob{width:72vw}
+  .ftr .g{grid-template-columns:1fr 1fr}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;gap:8px;padding:8px;border-radius:22px;transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mcta.on{transform:none}
+  .mcta .b-r{flex:1;min-height:52px;font-size:11px;padding:0 12px;border-radius:16px}
+  .mcta .rd{width:52px;min-height:52px;padding:0;border-radius:16px;background:rgba(255,255,255,.75);color:var(--ch)}
+  .ftr{padding-bottom:110px}
+}
+@media (max-width:640px){
+  :root{--g:18px;--ins:0px}
+  body{font-size:16px}
+  .frame{border-radius:0 0 30px 30px;min-height:620px;box-shadow:none}
+  .hdr{top:12px;padding-left:18px}
+  .choc{border-radius:30px}
+  .btn{white-space:normal;text-align:center;line-height:1.3;padding:14px 22px}
+  .au-q .btn,.choc .cta .btn,.c-out .btn,.sv-tx .btn,.pc.cta-c .btn{width:100%}
+  .choc .cta{padding:24px 20px}
+  .tn-w{padding:40px 0}
+  .hero h1{font-size:clamp(44px,13vw,64px)}
+  .h-sub{padding:16px 18px;font-size:15.5px}
+  .h-acts{flex-direction:column;width:100%}.h-acts .btn{width:100%}
+  .h-r{display:none}
+  .H{font-size:clamp(40px,12vw,58px)}
+  .pr-g,.au-g,.steps,.ps-g{grid-template-columns:1fr}
+  .pr{min-height:0}
+  .au,.au:last-child{grid-column:auto;aspect-ratio:4/5}
+  .st{min-height:0}.st::after{display:none}
+  .sv-tabs{display:flex}.sv-tabs button{flex:1 1 45%;padding:0 10px;font-size:11.5px}
+  .sv-tx{padding:32px 22px}
+  .ab-st{grid-template-columns:1fr 1fr}
+  .ob{width:80vw}
+  .ob-nav{display:none}
+  .c-in,.c-out{padding:32px 22px}
+  .fm{padding:32px 20px}
+  .two{grid-template-columns:1fr;gap:0}
+  .au-q{padding:28px 22px}
+  .ftr .g{grid-template-columns:1fr}
+  .pop{padding:0;place-items:end stretch}
+  .pop .fm{border-radius:30px 30px 0 0;max-height:94vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rv,.fade{opacity:1;transform:none}.hero h1 .ln>span{transform:none}
+}
+.h-card{justify-self:end;width:100%;max-width:380px;padding:24px 24px 14px;border-radius:28px;color:#fff}
+.hc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.h-card ul{list-style:none;margin:0;padding:0}
+.h-card li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15px;line-height:1.35}
+.h-card li:first-child{border-top:0}
+.h-card img{width:40px;height:40px;flex:none;padding:8px;border-radius:12px;background:rgba(255,255,255,.9)}
+.pc .h{transition:opacity .3s,color .4s}
+.pc:hover .h,.pc.on .h{opacity:0}
+@media (max-width:980px){.h-card{justify-self:start;max-width:none}}
+@media (max-width:640px){.h-card{display:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-m" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="i-ck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+</svg>
+
+<header class="hdr glass-d" id="hdr">
+  <a href="#top" class="logo" aria-label="REM — на початок">REM</a>
+  <nav class="nav" aria-label="Основна навігація"><a href="#principles">Наші принципи</a><a href="#about">Про нас</a><a href="#process">Схема співпраці</a><a href="#tenants">Хто нам довіряє?</a><a href="#contacts">Контакти</a></nav>
+  <div class="hdr-r"><a class="btn b-r" href="#contacts" data-pop>Запропонувати об’єкт</a>
+    <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mnav"><svg class="i"><use href="#i-m"/></svg></button></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Мобільне меню">
+  <a class="l" href="#principles">Наші принципи</a><a class="l" href="#about">Про нас</a><a class="l" href="#services">Послуги</a><a class="l" href="#process">Схема співпраці</a><a class="l" href="#objects">Об’єкти</a><a class="l" href="#tenants">Хто нам довіряє?</a><a class="l" href="#contacts">Контакти</a>
+  <a class="btn b-r b-block" href="#contacts" data-pop>Запропонувати об’єкт</a>
+</nav>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="frame">
+    <video id="hv" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true">
+      <source src="video/hero-mobile.mp4" type="video/mp4" media="(max-width:700px)">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
+    <span class="rays" aria-hidden="true"></span>
+    <div class="h-in">
+      <div class="h-l">
+        <span class="tag fade"><i></i>Київ · з 2022 року</span>
+        <h1><span class="ln"><span>REM База — управління</span></span><span class="ln"><span>комерційною нерухомістю</span></span><span class="ln"><span>та брокеридж.</span></span></h1>
+        <p class="h-sub glass-d fade d2">Підвищуємо ліквідність нерухомості і створюєм новий простір для пасивного доходу.</p>
+        <div class="h-acts fade d3"><a class="btn b-r" href="#contacts" data-pop>Запропонувати об’єкт <svg class="i"><use href="#i-ar"/></svg></a><a class="btn b-gd" href="#objects">Наші об’єкти</a></div>
+      </div>
+      <aside class="h-card glass-d fade d3" aria-label="Наші принципи">
+        <span class="hc-k">Наші принципи</span>
+        <ul>
+          <li><img src="img/icons/money_pay_cost.svg" alt="">Своєчасні виплати орендних платежів</li>
+          <li><img src="img/icons/treaty.svg" alt="">Прозорі фінансові відносини</li>
+          <li><img src="img/icons/courier_person.svg" alt="">Стабільні та надійні орендарі</li>
+          <li><img src="img/icons/calendar_check-in.svg" alt="">Максимізація прибутку кожного об’єкта</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="sec" id="principles">
+  <span class="blob" style="width:520px;height:520px;left:-160px;top:40px;background:#F4CFC6"></span>
+  <span class="blob" style="width:420px;height:420px;right:-100px;bottom:0;background:#EDE1D8"></span>
+  <div class="wrap">
+    <div class="hd">
+      <div class="rv"><span class="tag glass"><i></i>Наші принципи</span><h2 class="H grad">Формуємо простір. <span>Створюємо стабільний дохід.</span></h2></div>
+    </div>
+    <div class="pr-g">
+      <div class="pr glass rv"><div class="top"><span class="ic"><img src="img/icons/money_pay_cost.svg" alt=""></span><span class="no">01</span></div><h3>Своєчасні виплати орендних платежів</h3></div>
+      <div class="pr glass rv d1"><div class="top"><span class="ic"><img src="img/icons/treaty.svg" alt=""></span><span class="no">02</span></div><h3>Прозорі фінансові відносини</h3></div>
+      <div class="pr glass rv d2"><div class="top"><span class="ic"><img src="img/icons/courier_person.svg" alt=""></span><span class="no">03</span></div><h3>Стабільні та надійні орендарі</h3></div>
+      <div class="pr glass rv d3"><div class="top"><span class="ic"><img src="img/icons/calendar_check-in.svg" alt=""></span><span class="no">04</span></div><h3>Максимізація прибутку кожного об’єкта</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="cw">
+  <div class="choc">
+    <div class="wrap ab">
+      <div class="ab-ph rv"><img id="abImg" src="img/projects/p4.jpg" alt="Комерційне приміщення під управлінням REM"><div class="chip glass-d"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Київ</b><span>Об’єкт під управлінням REM</span></div></div></div>
+      <div>
+        <span class="tag glass-d rv"><i></i>Про нас</span>
+        <h2 class="H rv">Ми формуємо простір, який <span>працює на вас</span></h2>
+        <p class="rv">З 2022 року ми допомагаємо власникам комерційної нерухомості отримувати стабільний і передбачуваний прибуток. Наша команда спеціалізується на управлінні комерційними приміщеннями, брокериджі та консалтингу — від залучення орендарів до повного операційного супроводу.</p>
+        <p class="rv d1">Ми не просто керуємо квадратними метрами — ми створюємо середовище, у якому бізнеси ростуть, а власники спокійно отримують свій дохід.</p>
+        <div class="ab-st rv d2"><div class="glass-d"><b>2022</b><span>рік заснування</span></div><div class="glass-d"><b>4</b><span>напрями: управління, брокеридж, продаж, консалтинг</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <span class="blob" style="width:560px;height:560px;right:-180px;top:120px;background:#F4CFC6"></span>
+  <div class="wrap">
+    <div class="hd">
+      <div class="rv"><span class="tag glass"><i></i>Послуги</span><h2 class="H grad">Повний цикл управління <span>комерційною нерухомістю</span></h2></div>
+      <p class="lede rv d1">Ми беремо на себе всі операційні завдання, пов’язані з об’єктом - від концепції до щомісячного звіту про прибуток. Ви отримуєте спокій і стабільний грошовий потік.</p>
+    </div>
+    <div class="sv-tabs glass rv" role="tablist" aria-label="Послуги" id="svT"></div>
+    <div id="svP"></div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="sec" id="audience">
+  <span class="blob" style="width:480px;height:480px;left:-140px;bottom:0;background:#EDE1D8"></span>
+  <div class="wrap">
+    <div class="hd">
+      <div class="rv"><span class="tag glass"><i></i>Для кого</span><h2 class="H grad">Ми працюємо для тих, хто цінує свій час і <span>стабільність</span></h2><p class="lede" style="margin-top:22px">Наші послуги створені для:</p></div>
+    </div>
+    <div class="au-g">
+      <div class="au rv"><img src="img/projects/p2.jpg" alt=""><span class="n glass-d">01</span><div class="cp glass-d"><b>Власників</b><span>Власників торгових приміщень, які хочуть делегувати операційні турботи</span></div></div>
+      <div class="au rv d1"><img src="img/projects/p9.jpg" alt=""><span class="n glass-d">02</span><div class="cp glass-d"><b>Інвесторів</b><span>Інвесторів, які прагнуть пасивного прибутку</span></div></div>
+      <div class="au rv d2"><img src="img/projects/p5.jpg" alt=""><span class="n glass-d">03</span><div class="cp glass-d"><b>Девелоперів</b><span>Девелоперів, які запускають нові комерційні об’єкти</span></div></div>
+    </div>
+    <div class="au-q glass rv"><p>Якщо ваша нерухомість має потенціал - ми допоможемо його реалізувати.</p><a class="btn b-c" href="#contacts" data-pop>Запропонувати об’єкт <svg class="i"><use href="#i-ar"/></svg></a></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="cw">
+  <div class="choc">
+    <div class="wrap pd">
+      <div class="hd">
+        <div class="rv"><span class="tag glass-d"><i></i>Схема співпраці</span><h2 class="H">Проста схема співпраці - від першого дзвінка до <span>стабільного доходу</span></h2></div>
+      </div>
+      <div class="steps">
+        <div class="st glass-d rv"><span class="no">01</span><h3>Консультація</h3><p>Ви звертаєтесь до нас і описуєте свій об’єкт.</p></div>
+        <div class="st glass-d rv d1"><span class="no">02</span><h3>Оцінка потенціалу</h3><p>Ми аналізуємо ринок і можливості вашої нерухомості.</p></div>
+        <div class="st glass-d rv d2"><span class="no">03</span><h3>Початок управління</h3><p>Беремо об’єкт під операційний контроль, шукаємо орендарів, налаштовуємо процеси.</p></div>
+        <div class="st glass-d rv d3"><span class="no">04</span><h3>Результат</h3><p>Ви отримуєте стабільні орендні виплати й повну прозорість.</p></div>
+      </div>
+      <div class="cta glass-d rv"><p>Передайте об’єкт — ми візьмемо турботи на себе</p><a class="btn b-r" href="#contacts" data-pop data-g="Передати в управління">Передати об’єкт в управління <svg class="i"><use href="#i-ar"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="sec" id="solutions">
+  <span class="blob" style="width:520px;height:520px;right:-120px;top:60px;background:#F4CFC6"></span>
+  <div class="wrap">
+    <div class="hd">
+      <div class="rv"><span class="tag glass"><i></i>Проблема → рішення</span><h2 class="H grad">Наведіть на проблему — <span>побачите рішення</span></h2></div>
+    </div>
+    <div class="ps-g" id="psG"></div>
+  </div>
+</section>
+
+<!-- OBJECTS -->
+<section class="sec" id="objects">
+  <div class="wrap ob-top">
+    <div class="rv"><span class="tag glass"><i></i>Наші об’єкти</span><h2 class="H grad" style="margin-top:22px">Об’єкти <span>під управлінням</span></h2></div>
+    <div class="ob-nav"><button class="glass" type="button" id="obP" aria-label="Попередні"><svg class="i"><use href="#i-l"/></svg></button><button class="glass" type="button" id="obN" aria-label="Наступні"><svg class="i"><use href="#i-r"/></svg></button></div>
+  </div>
+  <div class="ob-t" id="obT"></div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec" id="calc">
+  <span class="blob" style="width:520px;height:520px;left:-160px;top:80px;background:#EDE1D8"></span>
+  <div class="wrap">
+    <div class="hd">
+      <div class="rv"><span class="tag glass"><i></i>Калькулятор простою</span><h2 class="H grad">Скільки коштує <span>порожнє приміщення?</span></h2></div>
+      <p class="lede rv d1">Кожен місяць без орендаря — недоотриманий дохід. Розрахунок орієнтовний: площа × ставка × місяці.</p>
+    </div>
+    <div class="calc rv">
+      <div class="c-in glass">
+        <div class="rg"><label for="cA">Площа <output id="oA"></output></label><input type="range" id="cA" min="20" max="1500" step="10" value="150"></div>
+        <div class="rg"><label for="cR">Ставка оренди <output id="oR"></output></label><input type="range" id="cR" min="100" max="2500" step="50" value="600"></div>
+        <div class="rg"><label for="cM">Місяців простою <output id="oM"></output></label><input type="range" id="cM" min="1" max="24" step="1" value="4"></div>
+      </div>
+      <div class="c-out"><div aria-live="polite"><span class="l">Недоотриманий дохід</span><div class="big" id="cL">0 <small>₴</small></div><p class="per">Це <b id="cP">0 ₴</b> щомісяця, які могли б надходити вам.</p></div>
+        <div><a class="btn b-r" href="#contacts" data-pop data-g="Брокеридж">Знайти орендаря <svg class="i"><use href="#i-ar"/></svg></a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TENANTS -->
+<section class="sec" id="tenants">
+  <div class="wrap"><div class="tn-w glass rv">
+    <div class="tn-h"><span class="tag glass"><i></i>Хто нам довіряє?</span><h2 class="H grad">Нам довіряють лідери <span>українського рітейлу</span></h2><p>Ваш об’єкт може стати наступним</p></div>
+    <div class="mq"><div class="mq-t" id="mq"></div></div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacts" class="cw">
+  <div class="choc">
+    <div class="wrap ct">
+      <div>
+        <span class="tag glass-d rv"><i></i>Контакти</span>
+        <h2 class="H rv">Запропонуйте <span>свій об’єкт</span></h2>
+        <p class="lede rv">Залиште заявку — ми зв’яжемося, оцінимо потенціал вашої нерухомості й запропонуємо формат співпраці.</p>
+        <div class="cl rv">
+          <a class="glass-d" href="tel:+380638421219"><span class="ic"><svg class="i"><use href="#i-ph"/></svg></span><span><small>Телефон</small><b>+38 063 842 12 19</b></span></a>
+          <a class="glass-d" href="https://t.me/+380638421219" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-tg"/></svg></span><span><small>Telegram</small><b>Написати в Telegram</b></span></a>
+          <div class="glass-d"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><span><small>Офіс</small><b>м.Київ, вул. Симона Петлюри, 8, оф.5.</b></span></div>
+        </div>
+      </div>
+      <div class="fm rv d1" id="fm"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="g">
+      <div><a href="#top" class="logo">REM</a><p style="margin-top:14px;max-width:280px">Управління комерційною нерухомістю та брокеридж.</p></div>
+      <div><b>Меню</b><a href="#principles">Наші принципи</a><a href="#about">Про нас</a><a href="#process">Схема співпраці</a><a href="#tenants">Хто нам довіряє?</a></div>
+      <div><b>Контакти</b><a href="tel:+380638421219">+38 063 842 12 19</a><a href="https://t.me/+380638421219" target="_blank" rel="noopener">Telegram</a><span style="display:block;padding:3px 0">м.Київ, вул. Симона Петлюри, 8, оф.5.</span></div>
+      <div><b>Документи</b><a href="oferta.html">Договір оферти</a><a href="privacy.html">Політика конфіденційності</a></div>
+    </div>
+    <div class="bot"><span>© <span id="yr"></span> REMBASE. Всі права захищені.</span><span>Заборонено копіювання та використання матеріалів без згоди власника.</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото об’єкта"><div class="lb-t"><b id="lbT"></b><button class="lb-x" id="lbX" type="button" aria-label="Закрити"><svg class="i"><use href="#i-x"/></svg></button></div><div class="lb-s"><img id="lbI" alt=""></div></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Заявка" hidden><div class="pop-bg" data-close></div><div class="fm" id="fmP"></div></div>
+
+<div class="mcta glass" id="mcta"><a class="btn rd" href="tel:+380638421219" aria-label="Зателефонувати"><svg class="i"><use href="#i-ph"/></svg></a><a class="btn b-r" href="#contacts" data-pop>Запропонувати об’єкт</a><a class="btn rd" href="https://t.me/+380638421219" target="_blank" rel="noopener" aria-label="Telegram"><svg class="i"><use href="#i-tg"/></svg></a></div>
+
+<script>
+/* ================= НАЛАШТУВАННЯ ================= */
+const CONFIG={
+  endpoint: location.protocol.startsWith('http') ? '/api/lead' : '',  // Netlify Function → Telegram (токен у змінних Netlify)
+  tgBotToken:'',  // або токен бота з @BotFather
+  tgChatId:''     // і chat_id отримувача (+38 063 842 12 19)
+};
+const SERVICES=[
+ {t:'Управління нерухомістю',img:'img/projects/p8.jpg',d:'Ми забезпечуємо повне управління об’єктом - щоб власник отримував стабільний дохід, не витрачаючи час на операційні питання.',items:['контроль орендних та комунальних платежів','підбір і контроль орендарів','технічне обслуговування приміщень','юридичний та бухгалтерський супровід','контроль експлуатаційного стану об’єкту']},
+ {t:'Брокеридж',img:'img/projects/p7.jpg',d:'Заповнюємо торгові площі якісними орендарями, які підвищують ліквідність вашої нерухомості.',items:['підбір платоспроможних орендарів','проведення переговорів','підготовка та супровід договорів']},
+ {t:'Продаж нерухомості',img:'img/projects/p3.jpg',d:'Готуємо об’єкти до продажу та супроводжуємо угоди на всіх етапах.',items:['аналіз потенціалу','позиціонування об’єкта','пошук покупців','супровід юридичних питань']},
+ {t:'Консалтинг',img:'img/projects/p6.jpg',d:'Створюємо стратегії, які допомагають вашій нерухомості працювати ефективніше.',items:['розробка концепції торгового простору','аналіз ринку і конкурентів','план розвитку об’єкта']}
+];
+const PROBLEMS=[['Приміщення простоює','Підбираємо надійних орендарів'],['Нестабільні платежі','Контроль та своєчасність'],['Приміщення потребує догляду','Технічний супровід'],['Немає часу','Беремо всі турботи на себе'],['Падає дохідність','Оптимізуємо ставки та підвищуємо ефективність']];
+/* Об’єкти — кожен окремо */
+const OBJECTS=[
+ {k:'Орендар · Атом',t:'Об’єкт 01',p:'img/projects/p8.jpg'},{k:'Орендар · Епіцентр',t:'Об’єкт 02',p:'img/projects/p7.jpg'},{k:'Орендар · ROZETKA',t:'Об’єкт 03',p:'img/projects/p6.jpg'},
+ {k:'Орендар · Вина світу',t:'Об’єкт 04',p:'img/projects/p3.jpg'},{k:'Торгове приміщення',t:'Об’єкт 05',p:'img/projects/p4.jpg'},{k:'Торгове приміщення',t:'Об’єкт 06',p:'img/projects/p2.jpg'},
+ {k:'Торгове приміщення',t:'Об’єкт 07',p:'img/projects/p9.jpg'},{k:'Торгове приміщення',t:'Об’єкт 08',p:'img/projects/p1.jpg'},{k:'Торгове приміщення',t:'Об’єкт 09',p:'img/projects/p5.jpg'}
+];
+const LOGOS=[['epicentr','Епіцентр'],['rozetka','ROZETKA'],['prostor','Простор'],['fora','Фора'],['faino','Файно Маркет'],['apteka','Аптека оптових цін'],['pizzaday','Pizza Day'],['bazhaemo','Бажаємо здоров’я']];
+
+/* ================= LOGIC ================= */
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const svg=id=>`<svg class="i"><use href="#${id}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+$('#yr').textContent=new Date().getFullYear();
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),150));
+if(reduce){const v=$('#hv');v.removeAttribute('autoplay');v.pause();}
+
+/* services tabs */
+$('#svT').innerHTML=SERVICES.map((s,i)=>`<button role="tab" id="st${i}" aria-controls="sp${i}" aria-selected="${!i}" ${i?'tabindex="-1"':''}>${s.t}</button>`).join('');
+$('#svP').innerHTML=SERVICES.map((s,i)=>`<div class="sv-p glass${i?'':' on'}" role="tabpanel" id="sp${i}" aria-labelledby="st${i}"><div class="sv-ph"><img src="${s.img}" alt=""><span class="no">${pad(i+1)}</span></div>
+ <div class="sv-tx"><h3>${s.t}</h3><p>${s.d}</p><span class="w">Що входить:</span><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn b-c" href="#contacts" data-pop data-g="${esc(s.t)}">Запропонувати об’єкт ${svg('i-ar')}</a></div></div>`).join('');
+const sts=$$('#svT button');const selS=(i,f)=>{sts.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#sp'+k).classList.toggle('on',on);if(on&&f)b.focus();});};
+sts.forEach((b,i)=>{b.addEventListener('click',()=>selS(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();selS((i+1)%4,true);}if(e.key==='ArrowLeft'){e.preventDefault();selS((i+3)%4,true);}});});
+
+/* problems */
+$('#psG').innerHTML=PROBLEMS.map(([p,s],i)=>`<button class="pc glass rv${i%3?' d'+(i%3):''}" type="button" aria-label="Проблема: ${esc(p)}. Рішення: ${esc(s)}"><small><span>Проблема ${pad(i+1)}</span><span>Рішення</span></small><span class="a">${p}</span><span class="b">${s}</span><span class="h">${svg('i-flip')}рішення</span></button>`).join('')+
+ `<div class="pc cta-c rv d2"><b>Маєте іншу ситуацію з об’єктом?</b><a class="btn b-c" href="#contacts" data-pop>Обговорити ${svg('i-ar')}</a></div>`;
+$$('.pc:not(.cta-c)').forEach(c=>c.addEventListener('click',()=>{if(!fine)c.classList.toggle('on');}));
+
+/* objects */
+(()=>{const t=$('#obT');t.innerHTML=OBJECTS.map((o,i)=>`<button class="ob" type="button" data-i="${i}" aria-label="${esc(o.t)}: переглянути фото"><img src="${o.p}" alt=""><span class="cp glass-d"><span><small>${o.k}</small><b>${o.t}</b></span><i>${svg('i-ne')}</i></span></button>`).join('');
+  const step=()=>($('.ob',t).getBoundingClientRect().width+18);$('#obN').addEventListener('click',()=>t.scrollBy({left:step()}));$('#obP').addEventListener('click',()=>t.scrollBy({left:-step()}));
+  const lb=$('#lb');let last=null;
+  t.addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b)return;const o=OBJECTS[+b.dataset.i];last=b;$('#lbT').textContent=`${o.t} · ${o.k}`;$('#lbI').src=o.p;$('#lbI').alt=o.t;lb.classList.add('open');document.body.style.overflow='hidden';$('#lbX').focus();});
+  const close=()=>{lb.classList.remove('open');document.body.style.overflow='';last&&last.focus();};
+  $('#lbX').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target.classList.contains('lb-s'))close();});addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close();});})();
+
+/* calculator */
+(()=>{const A=$('#cA'),R=$('#cR'),M=$('#cM'),f=n=>Math.round(n).toLocaleString('uk-UA');let shown=0,raf;
+  const paint=el=>el.style.setProperty('--v',((el.value-el.min)/(el.max-el.min)*100)+'%');
+  const upd=()=>{[A,R,M].forEach(paint);$('#oA').textContent=A.value+' м²';$('#oR').textContent=f(R.value)+' ₴/м²';$('#oM').textContent=M.value;
+    const mon=A.value*R.value,lost=mon*M.value;$('#cP').textContent=f(mon)+' ₴';cancelAnimationFrame(raf);const from=shown,t0=performance.now();
+    const st=t=>{const q=Math.min(1,(t-t0)/700),e=1-Math.pow(1-q,3);shown=from+(lost-from)*e;$('#cL').innerHTML=f(shown)+' <small>₴</small>';if(q<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);};
+  [A,R,M].forEach(i=>i.addEventListener('input',upd));upd();})();
+
+/* tenants marquee */
+(()=>{const h=LOGOS.map(([f,n])=>`<div class="lg"><img src="img/logos/${f}.png" alt="${esc(n)}"></div>`).join('');$('#mq').innerHTML=h+h.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"');})();
+
+/* forms (contact + popup) -> Telegram */
+const dg=v=>v.replace(/\D/g,'');
+const fmt=v=>{let d=dg(v);if(d.startsWith('3800'))d='38'+d.slice(3);if(d.startsWith('0'))d='38'+d;else if(d.length&&!d.startsWith('38'))return '+'+d.slice(0,15);d=d.slice(0,12);const p=[d.slice(0,2),d.slice(2,5),d.slice(5,8),d.slice(8,10),d.slice(10,12)];let o='+'+p[0];if(p[1])o+=' ('+p[1]+(p[1].length===3?')':'');if(p[2])o+=' '+p[2];if(p[3])o+='-'+p[3];if(p[4])o+='-'+p[4];return o;};
+const okN=v=>v.trim().length>=2,okP=v=>{const d=dg(v);return (d.length===12&&d.startsWith('380'))||(!d.startsWith('38')&&d.length>=10&&d.length<=15);};
+async function send(text){
+  if(CONFIG.endpoint){const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;return;}
+  if(CONFIG.tgBotToken&&CONFIG.tgChatId){const r=await fetch(`https://api.telegram.org/bot${CONFIG.tgBotToken}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CONFIG.tgChatId,text})});if(!r.ok)throw 0;return;}
+  await new Promise(r=>setTimeout(r,700));console.info('[DEMO]\n'+text);}
+function form(host,id,popup){
+  host.innerHTML=`${popup?`<button class="pop-x" type="button" data-close aria-label="Закрити">${svg('i-x')}</button>`:''}<form novalidate>
+   <h3>${popup?'Запропонувати об’єкт':'Заявка'}</h3><p class="s">Відповімо протягом робочого дня.</p><p class="al" role="alert"></p>
+   <div class="op" role="radiogroup" aria-label="Що вас цікавить">${['Управління','Брокеридж','Продаж','Консалтинг'].map((g,i)=>`<input type="radio" name="goal" id="${id}g${i}" value="${g}" ${i?'':'checked'}><label for="${id}g${i}">${g}</label>`).join('')}</div>
+   <div class="two"><div class="fi"><label for="${id}n">Ім’я</label><input id="${id}n" name="name" autocomplete="name" placeholder="Ваше ім’я"><p class="er">Вкажіть ім’я</p></div>
+   <div class="fi"><label for="${id}p">Телефон</label><input id="${id}p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 (0__) ___-__-__"><p class="er">Перевірте номер</p></div></div>
+   ${popup?'':`<div class="fi"><label for="${id}c">Про об’єкт (необов’язково)</label><textarea id="${id}c" name="comment" placeholder="Адреса, площа, поточний стан"></textarea></div>`}
+   <input class="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn b-r b-block" type="submit">Надіслати заявку ${svg('i-ar')}</button><p class="lgl">Натискаючи кнопку, ви погоджуєтеся з <a href="privacy.html" target="_blank">політикою конфіденційності</a> та <a href="oferta.html" target="_blank">договором оферти</a>.</p></form>
+   <div class="ok" tabindex="-1" role="status"><span class="ck">${svg('i-ck')}</span><h3>Дякуємо!</h3><p>Заявку отримано. Ми зв’яжемося з вами найближчим часом.</p><button class="btn b-c" type="button" ${popup?'data-close':'data-again'}>${popup?'Закрити':'Нова заявка'}</button></div>`;
+  const f=$('form',host),nm=f.name,ph=f.phone;
+  const mk=(i,ok)=>{i.closest('.fi').classList.toggle('bad',!ok);i.setAttribute('aria-invalid',!ok);return ok;};
+  ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+38 (0';});ph.addEventListener('input',()=>{ph.value=fmt(ph.value);if(ph.closest('.fi').classList.contains('bad'))mk(ph,okP(ph.value));});ph.addEventListener('blur',()=>{if(dg(ph.value).length<=3)ph.value='';else mk(ph,okP(ph.value));});
+  nm.addEventListener('blur',()=>{if(nm.value)mk(nm,okN(nm.value));});
+  f.addEventListener('submit',async e=>{e.preventDefault();const al=$('.al',f);al.classList.remove('on');const bad=[[nm,okN],[ph,okP]].filter(([i,fn])=>!mk(i,fn(i.value)));if(bad.length){bad[0][0].focus();return;}
+    if(f.company_site.value)return;const text=`🏢 Нова заявка — REM\n\nЦікавить: ${f.goal.value}\nІм’я: ${nm.value.trim()}\nТелефон: ${ph.value}${f.comment&&f.comment.value.trim()?`\nПро об’єкт: ${f.comment.value.trim()}`:''}\nДжерело: ${popup?'поп-ап ('+(window.__src||'')+')':'форма контактів'}`;
+    const b=$('button[type=submit]',f);b.setAttribute('aria-busy','true');
+    try{await send(text);host.classList.add('sent');$('.ok',host).focus();try{sessionStorage.setItem('rem-sent','1')}catch(x){}}catch(err){al.innerHTML='Не вдалося надіслати. Зателефонуйте: <a href="tel:+380638421219">+38 063 842 12 19</a>';al.classList.add('on');}finally{b.removeAttribute('aria-busy');}});
+  const ag=$('[data-again]',host);ag&&ag.addEventListener('click',()=>{f.reset();host.classList.remove('sent');nm.focus();});
+  return f;}
+form($('#fm'),'c',false);const pf=form($('#fmP'),'p',true);
+
+/* popup */
+const pop=$('#pop');let lastF=null;
+function openPop(src){if(!pop.hidden)return;window.__src=src||'';lastF=document.activeElement;$('#fmP').classList.remove('sent');pf.reset();
+  const m={'Брокеридж':1,'Продаж нерухомості':2,'Консалтинг':3};$('#pg'+(m[src]||0)).checked=true;
+  pop.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>pop.classList.add('open'));setTimeout(()=>pf.name.focus(),420);}
+function closePop(){pop.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{pop.hidden=true;lastF&&lastF.focus&&lastF.focus();},420);}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pop]');if(a){e.preventDefault();if(mnav.classList.contains('open'))menu(false);openPop(a.dataset.g||'кнопка');return;}if(e.target.closest('[data-close]')&&pop.contains(e.target))closePop();});
+addEventListener('keydown',e=>{if(pop.hidden)return;if(e.key==='Escape')closePop();if(e.key==='Tab'){const fs=$$('button,input,a[href]',pop).filter(x=>x.offsetParent);const a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+(()=>{let armed=false;const arm=()=>{if(armed||scrollY<300)return;armed=true;removeEventListener('scroll',arm);setTimeout(()=>{let ok=true;try{ok=!sessionStorage.getItem('rem-pop')&&!sessionStorage.getItem('rem-sent');sessionStorage.setItem('rem-pop','1');}catch(x){}if(ok)openPop('Авто');},8000);};addEventListener('scroll',arm,{passive:true});})();
+
+/* about parallax */
+if(!reduce){const im=$('#abImg');addEventListener('scroll',()=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${-9+p*-40}px)`;},{passive:true});}
+/* subtle tilt on glass tiles */
+if(fine&&!reduce){$$('.pr,.st,.au').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-6px)`;});c.addEventListener('pointerleave',()=>c.style.transform='');});}
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* header: glass dark over hero, light after; hide on scroll down */
+const hdr=$('#hdr'),burger=$('#burger'),mnav=$('#mnav'),mcta=$('#mcta');let ly=scrollY;
+const onS=()=>{const y=scrollY,past=y>innerHeight-120;hdr.classList.toggle('light',past);hdr.classList.toggle('hide',y>ly&&y>innerHeight&&!mnav.classList.contains('open'));ly=y;const cb=$('#contacts').getBoundingClientRect();mcta.classList.toggle('on',y>innerHeight*.8&&cb.top>innerHeight*.6);};
+addEventListener('scroll',onS,{passive:true});onS();
+const menu=o=>{mnav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Закрити меню':'Відкрити меню');burger.innerHTML=svg(o?'i-x':'i-m');document.body.style.overflow=o?'hidden':'';hdr.classList.toggle('light',o||scrollY>innerHeight-120);};
+burger.addEventListener('click',()=>menu(!mnav.classList.contains('open')));$$('a.l',mnav).forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mnav.classList.contains('open')){menu(false);burger.focus();}});
+const links=$$('.nav a');['principles','about','process','tenants','contacts'].forEach(id=>new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}),{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id)));
+</script>
+</body>
+</html>

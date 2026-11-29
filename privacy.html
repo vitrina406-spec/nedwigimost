@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Політика конфіденційності — REM</title>
+<meta name="description" content="Політика конфіденційності REM — управління комерційною нерухомістю та брокеридж.">
+<meta name="theme-color" content="#FFF6F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"TildaSans";src:url("fonts/TildaSans-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{--ch:#342121;--bl:#FFF6F7;--bl-2:#F8EAEA;--rose:#E9B9AE;--rose-t:#A0645C;--ink:#2A1A1A;--tx:#5B4A49;--mu:#8D7C7A;--ln:rgba(52,33,33,.12);--g:40px;--edge:max(var(--g),calc((100vw - 1320px)/2 + var(--g)));--fd:"Oswald","Arial Narrow",sans-serif;--f:"Manrope",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px;-webkit-text-size-adjust:100%;background:var(--bl)}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.75;color:var(--tx);background:var(--bl);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--rose-t)}
+:focus-visible{outline:2px solid var(--rose-t);outline-offset:3px}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;opacity:.7}
+.hdr{position:sticky;top:16px;z-index:10;margin:16px var(--edge) 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 24px;border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.58));border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 40px -30px rgba(52,33,33,.4)}
+.logo{font-family:"TildaSans",Arial,sans-serif;font-weight:600;font-size:34px;line-height:1;color:var(--ch);text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:16px;background:var(--ch);color:var(--bl);text-decoration:none;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+main{position:relative;z-index:1;padding:70px var(--edge) 80px}
+.head{max-width:900px}
+.tag{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-t)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--rose-t)}
+h1{margin:22px 0 0;font-family:var(--fd);font-weight:500;text-transform:uppercase;color:var(--ch);font-size:clamp(38px,5vw,76px);line-height:1.05}
+.sub{margin-top:14px;font-size:19px;color:var(--rose-t);max-width:760px}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.grid>*{min-width:0}
+.toc{position:sticky;top:110px;padding:22px;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.toc b{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc a{display:block;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ch);font-size:14px;line-height:1.35;transition:background .3s}
+.toc a:hover,.toc a.on{background:var(--bl-2)}
+.doc{padding:48px 52px;border-radius:34px;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -34px rgba(52,33,33,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);min-width:0}
+.doc .lead p{margin:0 0 14px}
+.cl{padding:30px 0;border-top:1px solid var(--ln)}
+.cl:first-of-type{border-top:0;padding-top:0}
+.cl h2{margin:0 0 16px;font-family:var(--fd);font-weight:500;text-transform:uppercase;color:var(--ch);font-size:clamp(24px,2.2vw,32px);line-height:1.15}
+.cl p{margin:0 0 12px}
+.pt{display:grid;grid-template-columns:48px 1fr;gap:8px}
+.pt b{color:var(--rose-t);font-weight:700}
+.cl ul{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:8px}
+.cl li{position:relative;padding:12px 16px 12px 38px;border-radius:16px;background:var(--bl-2);color:var(--ink);line-height:1.5}
+.cl li::before{content:"";position:absolute;left:18px;top:1.25em;width:7px;height:7px;border-radius:50%;background:var(--rose-t)}
+.cl dl{margin:4px 0 0;display:grid;gap:8px}
+.cl dl div{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:14px 18px;border-radius:16px;background:var(--bl-2)}
+.cl dt{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.cl dd{margin:0;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.nx{margin-top:30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nx a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:16px;background:#fff;border:1px solid var(--ln);text-decoration:none;color:var(--ch);font-weight:600;font-size:14px}
+footer{position:relative;z-index:1;padding:30px var(--edge) 40px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mu)}
+footer a{color:var(--mu)}
+@media (max-width:980px){:root{--g:24px}.grid{grid-template-columns:minmax(0,1fr);gap:20px}.toc{position:static}.toc ol{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.toc ol::-webkit-scrollbar{display:none}.toc li{flex:none}.toc a{background:var(--bl-2);white-space:nowrap}.doc{padding:36px 30px}}
+@media (max-width:640px){:root{--g:18px}body{font-size:16px}.hdr{top:10px;margin-top:10px;padding-left:18px}.back span{display:none}.back{padding:0 16px}main{padding-top:44px}.doc{padding:26px 18px;border-radius:26px}.toc{padding:14px;border-radius:20px}.cl dl div{grid-template-columns:1fr;gap:4px}.pt{grid-template-columns:42px 1fr}.cl li{padding:11px 14px 11px 34px}.cl li::before{left:15px}}
+@media print{.hdr,.toc,.blob,.nx,footer{display:none}.grid{display:block}.doc{box-shadow:none;border:0;padding:0;background:none}body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<span class="blob" style="width:520px;height:520px;left:-180px;top:80px;background:#F4CFC6"></span>
+<span class="blob" style="width:460px;height:460px;right:-160px;bottom:-60px;background:#EDE1D8"></span>
+<header class="hdr"><a class="logo" href="index.html" aria-label="REM — на головну">REM</a><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>На головну</span></a></header>
+<main>
+  <div class="head"><span class="tag"><i></i>Документи</span><h1>Політика конфіденційності</h1><p class="sub">Останнє оновлення: 14.12.2025</p></div>
+  <div class="grid">
+    <nav class="toc" aria-label="Зміст"><b>Зміст</b><ol><li><a href="#s1">1. Які дані ми збираємо</a></li><li><a href="#s2">2. Як ми використовуємо дані</a></li><li><a href="#s3">3. Передача даних третім особам</a></li><li><a href="#s4">4. Cookies та аналітика</a></li><li><a href="#s5">5. Зберігання та захист даних</a></li><li><a href="#s6">6. Ваші права</a></li><li><a href="#s7">7. Зміни до Політики</a></li><li><a href="#s8">8. Контакти</a></li></ol></nav>
+    <article class="doc"><p>Ця Політика конфіденційності визначає, як ми збираємо, використовуємо та захищаємо Ваші персональні дані під час користування сайтом rembase.com.ua (далі – «Сайт») та придбання інформаційних продуктів (далі – «Інфопродукти»).</p>
+<p>Використовуючи наш Сайт, Ви підтверджуєте, що ознайомилися з цією Політикою та погоджуєтесь з її умовами.</p>
+<section class="cl" id="s1"><h2>1. Які дані ми збираємо</h2>
+<p>Ми можемо збирати наступні категорії персональних даних:</p>
+<ul>
+<li>Ім’я та прізвище</li>
+<li>Електронна адреса</li>
+<li>Номер телефону</li>
+<li>Платіжна інформація (не зберігається на нашому боці, передається платіжним сервісам)</li>
+<li>Дані, що автоматично збираються через cookies та інші інструменти аналітики (IP-адреса, тип браузера, історія відвідувань)</li>
+</ul>
+</section><section class="cl" id="s2"><h2>2. Як ми використовуємо дані</h2>
+<p>Ваші дані використовуються для:</p>
+<ul>
+<li>Надання доступу до Інфопродуктів</li>
+<li>Обробки замовлень та платежів</li>
+<li>Надсилання інформаційних і маркетингових листів (за Вашою згодою)</li>
+<li>Поліпшення роботи Сайту та контенту</li>
+<li>Виконання вимог законодавства</li>
+</ul>
+</section><section class="cl" id="s3"><h2>3. Передача даних третім особам</h2>
+<p>Ми не продаємо і не передаємо Ваші персональні дані третім особам, окрім випадків:</p>
+<ul>
+<li>Надання даних нашим партнерам (платіжні системи, сервіси розсилок), якщо це необхідно для виконання договору</li>
+<li>Виконання вимог законодавства або за рішенням суду</li>
+<li>Захисту прав та безпеки компанії і користувачів</li>
+</ul>
+</section><section class="cl" id="s4"><h2>4. Cookies та аналітика</h2>
+<p>Ми використовуємо файли cookies для зручності користування Сайтом, персоналізації контенту та збору статистики.</p>
+<p>Ви можете змінити налаштування браузера, щоб відмовитися від використання cookies, але в такому разі деякі функції Сайту можуть працювати некоректно.</p>
+</section><section class="cl" id="s5"><h2>5. Зберігання та захист даних</h2>
+<p>Ми застосовуємо технічні та організаційні заходи для захисту Ваших персональних даних від несанкціонованого доступу, зміни чи знищення.</p>
+<p>Дані зберігаються лише стільки часу, скільки необхідно для досягнення цілей, зазначених у цій Політиці.</p>
+</section><section class="cl" id="s6"><h2>6. Ваші права</h2>
+<p>Ви маєте право:</p>
+<ul>
+<li>Отримати доступ до своїх персональних даних</li>
+<li>Вимагати виправлення або видалення даних</li>
+<li>Відкликати згоду на обробку даних</li>
+<li>Подати скаргу до органів із захисту персональних даних</li>
+</ul>
+<p>Для реалізації своїх прав Ви можете звернутися на електронну адресу: <a href="mailto:karinacela10@gmail.com">karinacela10@gmail.com</a>.</p>
+</section><section class="cl" id="s7"><h2>7. Зміни до Політики</h2>
+<p>Ми можемо оновлювати цю Політику конфіденційності. Актуальна версія завжди доступна на цій сторінці.</p>
+</section><section class="cl" id="s8"><h2>8. Контакти</h2>
+<p>Якщо у Вас є питання щодо цієї Політики або обробки даних, зв’яжіться з нами:</p>
+<dl>
+<div><dt>Email</dt><dd><a href="mailto:karinacela10@gmail.com">karinacela10@gmail.com</a></dd></div>
+<div><dt>Телефон</dt><dd><a href="tel:+380638421219">+38 063 842 12 19</a></dd></div>
+<div><dt>Адреса</dt><dd>м.Київ, вул.Симона Петлюри, 8, оф.5</dd></div>
+</dl>
+</section>
+      <div class="nx"><a href="index.html">← На головну</a><a href="oferta.html">Договір оферти →</a></div>
+    </article>
+  </div>
+</main>
+<footer><span>© <span id="yr"></span> REMBASE. Всі права захищені.</span><span><a href="oferta.html">Договір оферти</a> · <a href="privacy.html">Політика конфіденційності</a></span></footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const L=[...document.querySelectorAll('.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.cl').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Договір публічної оферти — REM</title>
+<meta name="description" content="Договір публічної оферти REM — управління комерційною нерухомістю та брокеридж.">
+<meta name="theme-color" content="#FFF6F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"TildaSans";src:url("fonts/TildaSans-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{--ch:#342121;--bl:#FFF6F7;--bl-2:#F8EAEA;--rose:#E9B9AE;--rose-t:#A0645C;--ink:#2A1A1A;--tx:#5B4A49;--mu:#8D7C7A;--ln:rgba(52,33,33,.12);--g:40px;--edge:max(var(--g),calc((100vw - 1320px)/2 + var(--g)));--fd:"Oswald","Arial Narrow",sans-serif;--f:"Manrope",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px;-webkit-text-size-adjust:100%;background:var(--bl)}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.75;color:var(--tx);background:var(--bl);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--rose-t)}
+:focus-visible{outline:2px solid var(--rose-t);outline-offset:3px}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;opacity:.7}
+.hdr{position:sticky;top:16px;z-index:10;margin:16px var(--edge) 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 24px;border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.58));border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 40px -30px rgba(52,33,33,.4)}
+.logo{font-family:"TildaSans",Arial,sans-serif;font-weight:600;font-size:34px;line-height:1;color:var(--ch);text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:16px;background:var(--ch);color:var(--bl);text-decoration:none;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+main{position:relative;z-index:1;padding:70px var(--edge) 80px}
+.head{max-width:900px}
+.tag{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-t)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--rose-t)}
+h1{margin:22px 0 0;font-family:var(--fd);font-weight:500;text-transform:uppercase;color:var(--ch);font-size:clamp(38px,5vw,76px);line-height:1.05}
+.sub{margin-top:14px;font-size:19px;color:var(--rose-t);max-width:760px}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.grid>*{min-width:0}
+.toc{position:sticky;top:110px;padding:22px;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.toc b{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc a{display:block;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ch);font-size:14px;line-height:1.35;transition:background .3s}
+.toc a:hover,.toc a.on{background:var(--bl-2)}
+.doc{padding:48px 52px;border-radius:34px;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -34px rgba(52,33,33,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);min-width:0}
+.doc .lead p{margin:0 0 14px}
+.cl{padding:30px 0;border-top:1px solid var(--ln)}
+.cl:first-of-type{border-top:0;padding-top:0}
+.cl h2{margin:0 0 16px;font-family:var(--fd);font-weight:500;text-transform:uppercase;color:var(--ch);font-size:clamp(24px,2.2vw,32px);line-height:1.15}
+.cl p{margin:0 0 12px}
+.pt{display:grid;grid-template-columns:48px 1fr;gap:8px}
+.pt b{color:var(--rose-t);font-weight:700}
+.cl ul{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:8px}
+.cl li{position:relative;padding:12px 16px 12px 38px;border-radius:16px;background:var(--bl-2);color:var(--ink);line-height:1.5}
+.cl li::before{content:"";position:absolute;left:18px;top:1.25em;width:7px;height:7px;border-radius:50%;background:var(--rose-t)}
+.cl dl{margin:4px 0 0;display:grid;gap:8px}
+.cl dl div{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:14px 18px;border-radius:16px;background:var(--bl-2)}
+.cl dt{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.cl dd{margin:0;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.nx{margin-top:30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nx a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:16px;background:#fff;border:1px solid var(--ln);text-decoration:none;color:var(--ch);font-weight:600;font-size:14px}
+footer{position:relative;z-index:1;padding:30px var(--edge) 40px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mu)}
+footer a{color:var(--mu)}
+@media (max-width:980px){:root{--g:24px}.grid{grid-template-columns:minmax(0,1fr);gap:20px}.toc{position:static}.toc ol{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.toc ol::-webkit-scrollbar{display:none}.toc li{flex:none}.toc a{background:var(--bl-2);white-space:nowrap}.doc{padding:36px 30px}}
+@media (max-width:640px){:root{--g:18px}body{font-size:16px}.hdr{top:10px;margin-top:10px;padding-left:18px}.back span{display:none}.back{padding:0 16px}main{padding-top:44px}.doc{padding:26px 18px;border-radius:26px}.toc{padding:14px;border-radius:20px}.cl dl div{grid-template-columns:1fr;gap:4px}.pt{grid-template-columns:42px 1fr}.cl li{padding:11px 14px 11px 34px}.cl li::before{left:15px}}
+@media print{.hdr,.toc,.blob,.nx,footer{display:none}.grid{display:block}.doc{box-shadow:none;border:0;padding:0;background:none}body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<span class="blob" style="width:520px;height:520px;left:-180px;top:80px;background:#F4CFC6"></span>
+<span class="blob" style="width:460px;height:460px;right:-160px;bottom:-60px;background:#EDE1D8"></span>
+<header class="hdr"><a class="logo" href="index.html" aria-label="REM — на головну">REM</a><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>На головну</span></a></header>
+<main>
+  <div class="head"><span class="tag"><i></i>Документи</span><h1>ДОГОВІР ПУБЛІЧНОЇ ОФЕРТИ</h1><p class="sub">про надання інформаційно-консультаційних та управлінських послуг у сфері комерційної нерухомості</p></div>
+  <div class="grid">
+    <nav class="toc" aria-label="Зміст"><b>Зміст</b><ol><li><a href="#s1">1. Загальні положення</a></li><li><a href="#s2">2. Терміни та визначення</a></li><li><a href="#s3">3. Предмет договору</a></li><li><a href="#s4">4. Порядок надання послуг</a></li><li><a href="#s5">5. Вартість послуг та порядок розрахунків</a></li><li><a href="#s6">6. Права та обов’язки сторін</a></li><li><a href="#s7">7. Відповідальність та обмеження гарантій</a></li><li><a href="#s8">8. Персональні дані</a></li><li><a href="#s9">9. Строк дії договору</a></li><li><a href="#s10">10. Заключні положення</a></li><li><a href="#s11">11. Реквізити Виконавця</a></li></ol></nav>
+    <article class="doc"><section class="cl" id="s1"><h2>1. Загальні положення</h2>
+<p class="pt"><b>1.1.</b>Цей Договір є публічною офертою відповідно до статей 633, 641 Цивільного кодексу України та визначає умови надання інформаційно-консультаційних, управлінських та брокерських послуг у сфері комерційної нерухомості.</p>
+<p class="pt"><b>1.2.</b>Договір розміщений у вільному доступі на вебсайті Виконавця (далі — Сайт) та адресований необмеженому колу осіб.</p>
+<p class="pt"><b>1.3.</b>Прийняттям (акцептом) цієї Оферти є будь-яка дія Замовника, спрямована на отримання послуг Виконавця, зокрема: подання заявки через Сайт, звернення через месенджери або інші засоби зв’язку.</p>
+<p class="pt"><b>1.4.</b>З моменту акцепту цієї Оферти Договір вважається укладеним без підписання письмового примірника та має юридичну силу відповідно до законодавства України.</p>
+</section><section class="cl" id="s2"><h2>2. Терміни та визначення</h2>
+<p class="pt"><b>2.1.</b>Виконавець — фізична особа-підприємець, що надає послуги відповідно до цього Договору.</p>
+<p class="pt"><b>2.2.</b>Замовник — фізична або юридична особа, яка звернулася до Виконавця з метою отримання послуг.</p>
+<p class="pt"><b>2.3.</b>Сайт — інформаційний вебресурс Виконавця, що використовується для інформування та прийому звернень Замовників.</p>
+<p class="pt"><b>2.4.</b>Послуги — інформаційно-консультаційні, управлінські та брокерські послуги у сфері комерційної нерухомості.</p>
+</section><section class="cl" id="s3"><h2>3. Предмет договору</h2>
+<p class="pt"><b>3.1.</b>Виконавець надає Замовнику комплекс інформаційно-консультаційних, управлінських та брокерських послуг у сфері комерційної нерухомості, зокрема, але не виключно:</p>
+<ul>
+<li>аналіз об’єктів комерційної нерухомості;</li>
+<li>розробку рекомендацій щодо ефективного комерційного використання приміщень;</li>
+<li>підбір та залучення орендарів або потенційних покупців;</li>
+<li>організацію та супровід переговорів між сторонами;</li>
+<li>операційний супровід об’єктів нерухомості;</li>
+<li>координацію ремонтних та підрядних робіт;</li>
+<li>консалтинг з питань управління комерційною нерухомістю.</li>
+</ul>
+<p class="pt"><b>3.2.</b>Виконавець не є власником об’єктів нерухомості та не виступає стороною договорів оренди чи купівлі-продажу, якщо інше прямо не погоджено сторонами в окремому письмовому договорі.</p>
+<p class="pt"><b>3.3.</b>Послуги мають консультаційний, управлінський та посередницький характер.</p>
+</section><section class="cl" id="s4"><h2>4. Порядок надання послуг</h2>
+<p class="pt"><b>4.1.</b>Сайт використовується Виконавцем як інформаційна платформа для прийому звернень Замовників.</p>
+<p class="pt"><b>4.2.</b>Усі істотні умови співпраці, включно з обсягом послуг, строками та вартістю, погоджуються сторонами індивідуально після звернення Замовника.</p>
+<p class="pt"><b>4.3.</b>Виконавець має право залучати третіх осіб для виконання окремих завдань у межах надання послуг.</p>
+</section><section class="cl" id="s5"><h2>5. Вартість послуг та порядок розрахунків</h2>
+<p class="pt"><b>5.1.</b>Вартість послуг визначається індивідуально та може включати фіксовану оплату, комісійну винагороду або абонентське обслуговування.</p>
+<p class="pt"><b>5.2.</b>Порядок та строки оплати погоджуються сторонами додатково у процесі співпраці.</p>
+</section><section class="cl" id="s6"><h2>6. Права та обов’язки сторін</h2>
+<p class="pt"><b>6.1.</b>Виконавець зобов’язується надавати послуги добросовісно та в межах своєї компетенції.</p>
+<p class="pt"><b>6.2.</b>Виконавець має право:</p>
+<ul>
+<li>змінювати зміст Сайту та умови цієї Оферти;</li>
+<li>відмовити у наданні послуг у разі порушення Замовником умов Договору;</li>
+<li>отримувати винагороду за надані послуги.</li>
+</ul>
+<p class="pt"><b>6.3.</b>Замовник зобов’язується надавати достовірну інформацію, необхідну для надання послуг.</p>
+</section><section class="cl" id="s7"><h2>7. Відповідальність та обмеження гарантій</h2>
+<p class="pt"><b>7.1.</b>Виконавець не гарантує укладення договорів оренди чи купівлі-продажу.</p>
+<p class="pt"><b>7.2.</b>Виконавець не несе відповідальності за дії або рішення третіх осіб, зокрема власників об’єктів, орендарів, покупців чи підрядників.</p>
+<p class="pt"><b>7.3.</b>Уся інформація, надана Виконавцем, має рекомендаційний характер.</p>
+</section><section class="cl" id="s8"><h2>8. Персональні дані</h2>
+<p class="pt"><b>8.1.</b>Замовник надає згоду на обробку своїх персональних даних відповідно до Закону України «Про захист персональних даних».</p>
+</section><section class="cl" id="s9"><h2>9. Строк дії договору</h2>
+<p class="pt"><b>9.1.</b>Договір набирає чинності з моменту акцепту Оферти та діє до повного виконання сторонами своїх зобов’язань.</p>
+</section><section class="cl" id="s10"><h2>10. Заключні положення</h2>
+<p class="pt"><b>10.1.</b>Виконавець має право вносити зміни до цього Договору без попереднього повідомлення Замовника.</p>
+<p class="pt"><b>10.2.</b>Актуальна редакція Договору завжди розміщується на Сайті.</p>
+<p class="pt"><b>10.3.</b>Договір регулюється та тлумачиться відповідно до законодавства України.</p>
+</section><section class="cl" id="s11"><h2>11. Реквізити Виконавця</h2>
+<dl>
+<div><dt>Фізична особа-підприємець</dt><dd>Міхальський Сергій Володимирович</dd></div>
+<div><dt>КВЕД</dt><dd>70.22 — Консультування з питань комерційної діяльності й керування</dd></div>
+<div><dt>Адреса</dt><dd>м. Київ, вул. Симона Петлюри, 8, оф. 5</dd></div>
+<div><dt>Електронна пошта</dt><dd><a href="mailto:karinacela10@gmail.com">karinacela10@gmail.com</a></dd></div>
+<div><dt>Телефон / месенджери</dt><dd><a href="tel:+380638421219">+38 063 842 12 19</a></dd></div>
+</dl>
+</section>
+      <div class="nx"><a href="index.html">← На головну</a><a href="privacy.html">Політика конфіденційності →</a></div>
+    </article>
+  </div>
+</main>
+<footer><span>© <span id="yr"></span> REMBASE. Всі права захищені.</span><span><a href="oferta.html">Договір оферти</a> · <a href="privacy.html">Політика конфіденційності</a></span></footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const L=[...document.querySelectorAll('.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.cl').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
